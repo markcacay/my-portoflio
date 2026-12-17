@@ -11,6 +11,6 @@ url: https://www.lorentanuts.com/
 cover: ../../assets/work/lorenta-nuts/desktop.png
 gallery: [../../assets/work/lorenta-nuts/mobile.png]
 featured: false
-order: 5
+order: 6
 kind: wordpress
 ---

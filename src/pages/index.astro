@@ -9,7 +9,8 @@ import ToolsStrip from '../components/ToolsStrip.astro';
 import headshot from '../assets/mark-cacay.jpg';
 import { SITE } from '../consts';
 
-const featured = (await getCollection('work')).filter((e) => e.data.featured).sort((a, b) => a.data.order - b.data.order);
+const work = await getCollection('work');
+const featured = work.filter((e) => e.data.featured).sort((a, b) => a.data.order - b.data.order);
 const services = [
   ['Figma to WordPress', 'Pixel-accurate, responsive builds with Elementor Pro or a custom theme.'],
   ['Debugging and site rescues', 'Broken checkouts, plugin conflicts, slow pages, sites stuck on old PHP. I find the cause and fix it.'],
@@ -23,7 +24,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 <Base title={SITE.title} description={SITE.description} jsonLd={[website]} darkHeader>
   <Hero />
   <section id="selected-work" class="wrap section" aria-labelledby="w-h">
-    <div class="head"><h2 id="w-h">Selected work</h2><a class="label" href="/work/">See all 6 case studies</a></div>
+    <div class="head"><h2 id="w-h">Selected work</h2><a class="label" href="/work/">See all {work.length} case studies</a></div>
     <ul class="cards">
       {featured.map((e, i) => <li class:list={{ big: i === 0 }}><CaseCard entry={e} large={i === 0} /></li>)}
     </ul>

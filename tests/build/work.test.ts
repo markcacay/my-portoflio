@@ -7,8 +7,16 @@ const slugs = readdirSync('src/content/work').filter((f) => f.endsWith('.md')).m
 const fm = (slug: string) => matter(readFileSync(`src/content/work/${slug}.md`, 'utf8')).data;
 
 describe('case studies', () => {
-  it('has the six agreed case studies', () => {
-    expect(slugs.sort()).toEqual(['getfish', 'lorenta-nuts', 'my-medical-affairs', 'pageant-poll', 'saffron-and-more', 'virtual-assistant-talent']);
+  it('has the agreed case studies', () => {
+    expect(slugs.sort()).toEqual(['getfish', 'lorenta-nuts', 'my-medical-affairs', 'pageant-poll', 'saffron-and-more', 'vat-offer-pages', 'virtual-assistant-talent']);
+  });
+  it('the GHL offer pages case study links both live pages', () => {
+    const html = readPage('work/vat-offer-pages/index.html');
+    expect(html).toContain('href="https://go.virtualassistanttalent.com/small-business-offer-page"');
+    expect(html).toContain('href="https://go.virtualassistanttalent.com/medspa-offer-page"');
+  });
+  it('the homepage case-study count matches the collection', () => {
+    expect(readPage('index.html')).toContain(`See all ${slugs.length} case studies`);
   });
   it.each(slugs)('%s builds with CreativeWork and BreadcrumbList JSON-LD', (s) => {
     const html = readPage(`work/${s}/index.html`);

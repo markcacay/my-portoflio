@@ -9,7 +9,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 <Base title="Work: WordPress, WooCommerce and integration case studies | Mark Cacay" description="Case studies from Mark Cacay: WordPress and WooCommerce builds, GoHighLevel and HubSpot integrations, and Pageant Poll, a Laravel and Vue SaaS." jsonLd={[breadcrumbJsonLd([{ name: 'Work', path: '/work/' }])]}>
   <section class="wrap section">
     <h1>Work</h1>
-    <p class="lede intro">Six projects, each with the problem, what I did and how it turned out.</p>
+    <p class="lede intro">Each project shows the problem, what I did and how it turned out.</p>
     <ul class="grid">
       {work.map((e, i) => <li><CaseCard entry={e} eager={i < 2} /></li>)}
     </ul>

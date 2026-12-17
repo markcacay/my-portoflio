@@ -25,3 +25,12 @@ describe('work schema', () => {
     expect(schema.safeParse({ ...minimal, url: 'getfish' }).success).toBe(false);
   });
 });
+
+import { shortName } from '../../src/lib/work-schema';
+describe('shortName', () => {
+  it('uses the display name when given', () => expect(shortName({ name: 'VA Talent offer pages', client: 'Virtual Assistant Talent (US)' })).toBe('VA Talent offer pages'));
+  it('otherwise trims the client to its first part', () => {
+    expect(shortName({ client: 'Virtual Assistant Talent (US)' })).toBe('Virtual Assistant Talent');
+    expect(shortName({ client: 'Getfish, seafood from the Sydney Fish Market (AU)' })).toBe('Getfish');
+  });
+});

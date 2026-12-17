@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CtaPair from '../../components/CtaPair.astro';
 import { caseStudyJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+import { shortName } from '../../lib/work-schema';
 
 export async function getStaticPaths() {
   const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -11,7 +12,8 @@ export async function getStaticPaths() {
 }
 const { entry, next } = Astro.props as { entry: CollectionEntry<'work'>; next: CollectionEntry<'work'> };
 const d = entry.data;
-const short = d.client.split(' (')[0].split(',')[0];
+const short = shortName(d);
+const wide = (d.gallery ?? []).filter((g) => g.width > g.height), tall = (d.gallery ?? []).filter((g) => g.width <= g.height);
 const host = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : null;
 ---
 <Base title={`${d.title} | ${short} case study | Mark Cacay`} description={`${short}: ${d.summary}`} image={`/og/work-${entry.id}.png`} jsonLd={[caseStudyJsonLd(entry), breadcrumbJsonLd([{ name: 'Work', path: '/work/' }, { name: short, path: `/work/${entry.id}/` }])]}>
@@ -40,12 +42,14 @@ const host = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : null;
     </div>
     {d.gallery && d.gallery.length > 0 && (
       <div class="wrap gallery">
-        {d.gallery.map((g) => <Image src={g} alt={`${short} website on mobile`} widths={[390, 780]} sizes="390px" loading="lazy" />)}
+        {wide.map((g) => <Image class="shot" src={g} alt={`${short} website on desktop`} widths={[640, 1024, 1440]} sizes="(min-width: 1440px) 1312px, 92vw" loading="lazy" />)}
+        {tall.length > 0 && <div class="phones">{tall.map((g) => <Image src={g} alt={`${short} website on mobile`} widths={[390, 780]} sizes="390px" loading="lazy" />)}</div>}
       </div>
     )}
     <div class="wrap section links">
       {host && <a class="live-link" href={d.url} rel="noopener" target="_blank">Visit {host}</a>}
-      <a class="next" href={`/work/${next.id}/`}>Next case study: {next.data.client.split(' (')[0].split(',')[0]}</a>
+      {d.links?.map((l) => <a class="extra-link" href={l.url} rel="noopener" target="_blank">{l.label}</a>)}
+      <a class="next" href={`/work/${next.id}/`}>Next case study: {shortName(next.data)}</a>
     </div>
     <div class="wrap closing"><CtaPair /></div>
   </article>
@@ -62,8 +66,9 @@ const host = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : null;
   .story h2 { font-size: 28px; }
   .story p { font-size: 20px; }
   .metrics { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .gallery { display: flex; gap: 24px; }
-  .gallery img { width: min(100%, 390px); border-radius: var(--radius-panel); }
+  .gallery { display: grid; gap: 24px; }
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .phones img { width: min(100%, 390px); border-radius: var(--radius-panel); }
   .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
   .links a { font: 600 22px/1.2 var(--font-display); }
   .next { color: var(--color-ink); }
