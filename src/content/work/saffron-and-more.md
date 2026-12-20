@@ -11,6 +11,6 @@ url: https://saffronandmore.com.au/
 cover: ../../assets/work/saffron-and-more/desktop.png
 gallery: [../../assets/work/saffron-and-more/mobile.png]
 featured: false
-order: 7
+order: 8
 kind: wordpress
 ---

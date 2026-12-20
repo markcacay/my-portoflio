@@ -10,6 +10,6 @@ result: Customers only saw delivery times that actually reached them, and the te
 cover: ../../assets/work/getfish/desktop.png
 gallery: [../../assets/work/getfish/mobile.png]
 featured: false
-order: 5
+order: 6
 kind: wordpress
 ---

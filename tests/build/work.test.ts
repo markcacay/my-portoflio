@@ -8,7 +8,7 @@ const fm = (slug: string) => matter(readFileSync(`src/content/work/${slug}.md`, 
 
 describe('case studies', () => {
   it('has the agreed case studies', () => {
-    expect(slugs.sort()).toEqual(['getfish', 'lorenta-nuts', 'my-medical-affairs', 'pageant-poll', 'saffron-and-more', 'vat-offer-pages', 'virtual-assistant-talent']);
+    expect(slugs.sort()).toEqual(['clearbridge-bookkeeping', 'getfish', 'lorenta-nuts', 'my-medical-affairs', 'pageant-poll', 'saffron-and-more', 'vat-offer-pages', 'virtual-assistant-talent']);
   });
   it('the GHL offer pages case study links both live pages', () => {
     const html = readPage('work/vat-offer-pages/index.html');
